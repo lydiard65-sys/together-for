@@ -1,4 +1,4 @@
-// Pammy <3 Jay widget - version 3 (plain ASCII)
+// Pammy <3 Jay widget - version 4 (plain ASCII)
 var START = new Date(2026, 6, 1, 0, 0, 0)
 var now = new Date()
 var y = now.getFullYear() - START.getFullYear()
@@ -21,14 +21,14 @@ w.setPadding(10, 14, 10, 14)
 w.refreshAfterDate = new Date(midnight.getTime() + 86400000)
 
 var title = w.addText("Pammy <3 Jay")
-title.font = Font.custom("SnellRoundhand-Bold", 26)
+title.font = new Font("SnellRoundhand-Bold", 26)
 title.textColor = ROSE
 title.centerAlignText()
 
 w.addSpacer(4)
 
 var days = w.addText(y + " years  " + m + " months  " + d + " days")
-days.font = Font.custom("SnellRoundhand-Bold", 18)
+days.font = new Font("SnellRoundhand-Bold", 18)
 days.textColor = DEEP
 days.centerAlignText()
 
@@ -36,7 +36,7 @@ w.addSpacer(2)
 
 var timer = w.addDate(midnight)
 timer.applyTimerStyle()
-timer.font = Font.custom("SnellRoundhand-Bold", 18)
+timer.font = new Font("SnellRoundhand-Bold", 18)
 timer.textColor = SOFT
 timer.centerAlignText()
 
