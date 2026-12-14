@@ -12,28 +12,30 @@
   html,body{height:100%}
   body{display:flex;align-items:center;justify-content:center;padding:16px;
        background:radial-gradient(circle at 30% 20%,#fff1e6 0%,#fbd9c9 45%,#f4b6a6 100%);
-       font-family:"Avenir Next","Avenir","Segoe UI",-apple-system,Helvetica,Arial,sans-serif;color:#5a2e2a}
-  .bar{display:flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;
-       background:rgba(255,248,242,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-       border:1px solid rgba(255,255,255,.55);box-shadow:0 4px 14px rgba(140,60,40,.12);white-space:nowrap;max-width:100%}
+       font-family:-apple-system,"SF Pro Text","Avenir Next",Helvetica,Arial,sans-serif;color:#5a2e2a}
+  .bar{width:240px;height:96px;border-radius:22px;padding:10px 12px;
+       display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+       background:rgba(255,248,242,.42);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+       border:1px solid rgba(255,255,255,.5);box-shadow:0 6px 18px rgba(140,60,40,.14)}
   .label{font-family:"Snell Roundhand","Apple Chancery","Segoe Script","Brush Script MT","Lucida Handwriting",cursive;
-         font-size:1.05rem;color:#b5473a;line-height:1}
-  .label .h{color:#e0705c;font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.7rem;margin:0 3px;vertical-align:middle}
-  .units{display:flex;gap:7px;font-variant-numeric:tabular-nums}
-  .u{font-size:.78rem;font-weight:600;color:#8a3a2f}
-  .u small{font-size:.55rem;font-weight:500;color:#c0857a;margin-left:1px;text-transform:uppercase}
+         font-size:1.2rem;color:#b5473a;line-height:1;white-space:nowrap}
+  .label .h{color:#e0705c;font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:.7rem;margin:0 4px;vertical-align:middle}
+  .units{display:flex;justify-content:space-between;width:100%;font-variant-numeric:tabular-nums}
+  .u{display:flex;flex-direction:column;align-items:center;min-width:30px}
+  .u span{font-size:.85rem;font-weight:600;color:#8a3a2f;line-height:1.1}
+  .u small{font-size:.5rem;font-weight:500;color:#c0857a;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
 </style>
 </head>
 <body>
 <div class="bar">
   <span class="label">Pammy<span class="h">♥</span>Jay</span>
   <span class="units">
-    <span class="u"><span id="y">0</span><small>y</small></span>
+    <span class="u"><span id="y">0</span><small>yrs</small></span>
     <span class="u"><span id="mo">0</span><small>mo</small></span>
-    <span class="u"><span id="d">0</span><small>d</small></span>
-    <span class="u"><span id="h">0</span><small>h</small></span>
-    <span class="u"><span id="mi">0</span><small>m</small></span>
-    <span class="u"><span id="s">0</span><small>s</small></span>
+    <span class="u"><span id="d">0</span><small>days</small></span>
+    <span class="u"><span id="h">0</span><small>hrs</small></span>
+    <span class="u"><span id="mi">0</span><small>min</small></span>
+    <span class="u"><span id="s">0</span><small>sec</small></span>
   </span>
 </div>
 <script>
