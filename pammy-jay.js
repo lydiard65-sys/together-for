@@ -1,4 +1,4 @@
-// Pammy <3 Jay widget - version 4 (plain ASCII)
+// Pammy <3 Jay widget - version 5 (plain ASCII)
 var START = new Date(2026, 6, 1, 0, 0, 0)
 var now = new Date()
 var y = now.getFullYear() - START.getFullYear()
@@ -43,6 +43,6 @@ timer.centerAlignText()
 if (config.runsInWidget) {
   Script.setWidget(w)
 } else {
-  w.presentMedium()
+  await w.presentMedium()
 }
 Script.complete()
