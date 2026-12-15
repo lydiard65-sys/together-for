@@ -1,6 +1,6 @@
 // Pammy <3 Jay widget - version 10
 function buildLock(fam) {
-  var START = new Date(2026, 8, 1, 0, 0, 0);
+  var START = new Date(2026, 7, 1, 0, 0, 0);
   var now = new Date();
   var y = now.getFullYear() - START.getFullYear();
   var m = now.getMonth() - START.getMonth();
@@ -36,7 +36,7 @@ function buildLock(fam) {
 async function build() {
   var fam = config.widgetFamily || "large";
   var k = fam == "small" ? 0.45 : (fam == "medium" ? 0.65 : 1);
-  var START = new Date(2026, 8, 1, 0, 0, 0);
+  var START = new Date(2026, 7, 1, 0, 0, 0);
   var now = new Date();
   var y = now.getFullYear() - START.getFullYear();
   var m = now.getMonth() - START.getMonth();
