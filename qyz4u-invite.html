@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QYZ4U invite</title>
+<meta property="og:title" content="Try QYZ4U, a couples quiz game">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#fff1e6,#f4b6a6);font-family:-apple-system,system-ui,sans-serif;color:#3a2a28}
+.card{background:#fff;max-width:420px;margin:20px;border-radius:22px;padding:28px 24px;box-shadow:0 10px 40px rgba(120,50,40,.18)}
+h1{margin:0 0 4px;font-size:26px;color:#b5473a}.sub{margin:0 0 18px;color:#8a6a64;font-size:14px}
+#msg{white-space:pre-wrap;line-height:1.5;font-size:16px;background:#fff7f2;border-radius:14px;padding:16px;margin:0 0 18px}
+.link{display:block;text-align:center;font-weight:700;font-size:17px;color:#b5473a;word-break:break-all;margin-bottom:18px}
+button,a.btn{display:block;width:100%;box-sizing:border-box;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:600;margin-bottom:10px;text-align:center;text-decoration:none;cursor:pointer}
+.p{background:#b5473a;color:#fff}.s{background:#f6e2da;color:#8a3a2f}#ok{text-align:center;color:#2e7d4f;font-size:14px;min-height:18px}
+</style></head><body><div class="card">
+<h1>QYZ4U invite 💌</h1><p class="sub">Tap Share and pick a friend. Do it again for each person.</p>
+<p id="msg"></p>
+<a class="link" href="https://lydiard65-sys.github.io/qyz4u-preview/">lydiard65-sys.github.io/qyz4u-preview</a>
+<button class="p" id="share">Share invite</button>
+<a class="btn s" id="sms">Open in Messages</a>
+<button class="s" id="copy">Copy text</button>
+<div id="ok"></div></div>
+<script>
+var LINK="https://lydiard65-sys.github.io/qyz4u-preview/";
+var TEXT="Hey! I've been building a little couples quiz game and would love you two to test it 😊 "+LINK+"\n\nOne of you opens the link, confirms you're both over 18, and sends the invite link it gives you to your partner. That's it, you're in. No account, no payment, totally free. There are quizzes and a photo puzzle to play together. Let me know what you think, honest feedback welcome!";
+document.getElementById('msg').textContent=TEXT;
+document.getElementById('sms').href="sms:&body="+encodeURIComponent(TEXT);
+var ok=document.getElementById('ok');
+document.getElementById('share').onclick=async function(){
+ if(navigator.share){try{await navigator.share({text:TEXT});ok.textContent="Shared! Tap again for the next person."}catch(e){}}
+ else{copy()}};
+function copy(){navigator.clipboard.writeText(TEXT).then(function(){ok.textContent="Copied. Paste it into any chat."},function(){ok.textContent="Press and hold the message above to copy."})}
+document.getElementById('copy').onclick=copy;
+</script></body></html>
