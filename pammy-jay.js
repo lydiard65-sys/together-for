@@ -15,6 +15,7 @@ function buildLock(fam) {
   }
   var circ = fam == "accessoryCircular";
   w.addAccessoryWidgetBackground = false;
+  w.backgroundColor = Color.clear();
   w.setPadding(0, 0, 0, 0);
   var t = w.addText(circ ? "P<3J" : "Pammy <3 Jay");
   t.font = new Font("SnellRoundhand-Bold", circ ? 10 : 12);
