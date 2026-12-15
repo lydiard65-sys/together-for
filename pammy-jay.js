@@ -1,3 +1,31 @@
+function buildLock(fam) {
+  var START = new Date(2026, 6, 1, 0, 0, 0);
+  var now = new Date();
+  var y = now.getFullYear() - START.getFullYear();
+  var m = now.getMonth() - START.getMonth();
+  var d = now.getDate() - START.getDate();
+  if (d < 0) { d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); m-- }
+  if (m < 0) { m += 12; y-- }
+  var midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+  var w = new ListWidget();
+  w.refreshAfterDate = new Date(midnight.getTime() + 86400000);
+  if (fam == "accessoryInline") {
+    w.addText("Pammy <3 Jay " + y + "y " + m + "m " + d + "d");
+    return w;
+  }
+  w.addAccessoryWidgetBackground = true;
+  var t = w.addText(fam == "accessoryCircular" ? "P<3J" : "Pammy <3 Jay");
+  t.font = new Font("SnellRoundhand-Bold", 16);
+  t.centerAlignText();
+  var r = w.addText(y + "y " + m + "m " + d + "d");
+  r.font = new Font("SnellRoundhand-Bold", 13);
+  r.centerAlignText();
+  var c = w.addDate(midnight);
+  c.applyTimerStyle();
+  c.font = new Font("SnellRoundhand-Bold", 13);
+  c.centerAlignText();
+  return w;
+}
 async function build() {
   var START = new Date(2026, 6, 1, 0, 0, 0);
   var now = new Date();
@@ -32,7 +60,8 @@ async function build() {
   return w;
 }
 try {
-  var widget = await build();
+  var fam = config.widgetFamily || "";
+  var widget = fam.indexOf("accessory") == 0 ? buildLock(fam) : await build();
   if (config.runsInWidget) {
     Script.setWidget(widget);
   } else {
