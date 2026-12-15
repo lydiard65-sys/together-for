@@ -12,21 +12,21 @@ async function build() {
   g.colors = [new Color("#fff1e6"), new Color("#fbd9c9"), new Color("#f4b6a6")];
   g.locations = [0, 0.55, 1];
   w.backgroundGradient = g;
-  w.setPadding(10, 14, 10, 14);
+  w.setPadding(20, 20, 20, 20);
   w.refreshAfterDate = new Date(midnight.getTime() + 86400000);
   var title = w.addText("Pammy <3 Jay");
-  title.font = new Font("SnellRoundhand-Bold", 26);
+  title.font = new Font("SnellRoundhand-Bold", 40);
   title.textColor = new Color("#b5473a");
   title.centerAlignText();
-  w.addSpacer(4);
+  w.addSpacer(12);
   var days = w.addText(y + " years  " + m + " months  " + d + " days");
-  days.font = new Font("SnellRoundhand-Bold", 18);
+  days.font = new Font("SnellRoundhand-Bold", 26);
   days.textColor = new Color("#8a3a2f");
   days.centerAlignText();
-  w.addSpacer(2);
+  w.addSpacer(8);
   var timer = w.addDate(midnight);
   timer.applyTimerStyle();
-  timer.font = new Font("SnellRoundhand-Bold", 18);
+  timer.font = new Font("SnellRoundhand-Bold", 26);
   timer.textColor = new Color("#c0857a");
   timer.centerAlignText();
   return w;
@@ -36,7 +36,7 @@ try {
   if (config.runsInWidget) {
     Script.setWidget(widget);
   } else {
-    await widget.presentMedium();
+    await widget.presentLarge();
   }
 } catch (e) {
   var a = new Alert();
