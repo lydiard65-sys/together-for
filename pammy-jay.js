@@ -1,4 +1,4 @@
-// Pammy <3 Jay widget - version 10
+// Pammy & Jay widget - version 13
 function buildLock(fam) {
   var START = new Date(2026, 7, 1, 0, 0, 0);
   var now = new Date();
@@ -16,7 +16,6 @@ function buildLock(fam) {
   }
   var circ = fam == "accessoryCircular";
   w.addAccessoryWidgetBackground = false;
-  w.backgroundColor = Color.clear();
   w.setPadding(0, 0, 0, 0);
   var t = w.addText(circ ? "P&J" : "Pammy & Jay");
   t.font = new Font("SnellRoundhand-Black", circ ? 10 : 12);
